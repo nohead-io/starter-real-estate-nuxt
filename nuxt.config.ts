@@ -1,6 +1,30 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  modules: ['@nuxt/eslint', '@nuxt/image', '@nuxt/ui'],
-  compatibilityDate: '2025-07-15',
-  devtools: { enabled: true }
+  modules: ["@nuxt/eslint", "@nuxt/image", "@nuxt/ui"],
+  css: ["~/assets/css/main.css"],
+
+  // Nuxt 5's defaults already: typed pages and $fetch, case-sensitive routes.
+  future: { compatibilityVersion: 5 },
+  compatibilityDate: "2026-11-25",
+
+  // Images come from Nohead's image CDN, which resizes each asset by its
+  // address (app/providers/nohead.ts).
+  image: {
+    provider: "nohead",
+    providers: {
+      nohead: { provider: "~/providers/nohead.ts" },
+    },
+  },
+
+  // No other site can show these pages in a frame (and trick a click on
+  // them), and browsers take each page's type as it's declared. (Workers
+  // serve the built assets themselves, without these rules.)
+  routeRules: {
+    "/**": { headers: { "X-Frame-Options": "DENY", "X-Content-Type-Options": "nosniff" } },
+  },
+
+  // Rendered on Cloudflare Workers (wrangler.jsonc).
+  nitro: {
+    preset: "cloudflare_module",
+  },
 })

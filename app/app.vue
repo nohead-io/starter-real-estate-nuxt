@@ -1,6 +1,10 @@
+<script setup lang="ts">
+useHead({ htmlAttrs: { lang: "en-GB" } })
+</script>
+
 <template>
-  <div>
+  <UApp>
     <NuxtRouteAnnouncer />
-    <NuxtWelcome />
-  </div>
+    <NuxtPage />
+  </UApp>
 </template>

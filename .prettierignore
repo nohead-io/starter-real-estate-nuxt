@@ -1,0 +1,7 @@
+# Seed content and generated files keep their own shape.
+seed/
+pnpm-lock.yaml
+.nuxt/
+.output/
+.wrangler/
+*.md

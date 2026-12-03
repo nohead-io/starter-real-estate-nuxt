@@ -1,0 +1,16 @@
+// Cloudflare Workers: the Nuxt server (Nitro's cloudflare_module preset)
+// renders the pages; the built assets are served as they are. Workers Builds
+// runs `pnpm build`, then `wrangler deploy`.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "starter-real-estate-nuxt",
+  "main": "./.output/server/index.mjs",
+  "compatibility_date": "2026-11-25",
+  "assets": {
+    "directory": "./.output/public",
+    "binding": "ASSETS",
+  },
+  "observability": {
+    "enabled": true,
+  },
+}
