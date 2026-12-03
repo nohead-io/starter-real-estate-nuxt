@@ -1,0 +1,28 @@
+# The agency's agents. Photos are paths relative to seed/, credited in
+# seed/images/README.md. Phone numbers are in Ofcom's range for drama
+# (020 7946 0xxx), so they ring no one; the email addresses are on the
+# reserved example.com domain.
+- name: Priya Raman
+  slug: priya-raman
+  photo:
+    image: images/agents/priya-raman.jpg
+    alt: "Priya Raman, in a black blazer over an orange top"
+  phone: 020 7946 0102
+  email: priya@example.com
+  bio: Priya has sold homes in north and east London for twelve years, and lives on the edge of Clissold Park with two children and a very old cat.
+- name: Tom Okafor
+  slug: tom-okafor
+  photo:
+    image: images/agents/tom-okafor.jpg
+    alt: "Tom Okafor, smiling, in a black blazer and a white T-shirt"
+  phone: 020 7946 0147
+  email: tom@example.com
+  bio: Tom looks after lettings south of the river. Ask him about Peckham’s best bakeries, or which Bermondsey warehouses still have their original beams.
+- name: Hannah Lewis
+  slug: hannah-lewis
+  photo:
+    image: images/agents/hannah-lewis.jpg
+    alt: "Hannah Lewis, smiling, in a black blazer"
+  phone: 020 7946 0183
+  email: hannah@example.com
+  bio: Hannah trained as an architect before moving into sales, so she’ll tell you which walls can come down and which can’t.

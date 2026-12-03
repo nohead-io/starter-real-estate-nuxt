@@ -7,6 +7,11 @@ export default defineNuxtConfig({
   future: { compatibilityVersion: 5 },
   compatibilityDate: "2026-11-25",
 
+  // The seed script is type-checked with nuxt.config, as Node code.
+  typescript: {
+    nodeTsConfig: { include: ["../scripts/**/*"], compilerOptions: { types: ["node"] } },
+  },
+
   // Images come from Nohead's image CDN, which resizes each asset by its
   // address (app/providers/nohead.ts).
   image: {

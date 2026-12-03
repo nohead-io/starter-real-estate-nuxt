@@ -1,0 +1,38 @@
+# The neighbourhoods (the site lists them by name). Photos are paths
+# relative to seed/, credited in seed/images/README.md.
+- name: Stoke Newington
+  slug: stoke-newington
+  photo:
+    image: images/neighbourhoods/stoke-newington.jpg
+    alt: "A park lake in summer, with a lamp post and a bicycle on the grass"
+  summary: Victorian terraces between Clissold Park and Abney Park, with Church Street’s bookshops and cafés at the heart of it.
+- name: Hackney
+  slug: hackney
+  photo:
+    image: images/neighbourhoods/hackney.jpg
+    alt: "The red and green pagoda in Victoria Park, among the trees"
+  summary: London Fields, Broadway Market on a Saturday and the canal; warehouse flats and terraced houses side by side.
+- name: Islington
+  slug: islington
+  photo:
+    image: images/neighbourhoods/islington.jpg
+    alt: "The Regent’s Canal by Angel, with a narrowboat and old brick works reflected in the water"
+  summary: Georgian squares and garden flats a short walk from Upper Street, with the Regent’s Canal running through.
+- name: Bermondsey
+  slug: bermondsey
+  photo:
+    image: images/neighbourhoods/bermondsey.jpg
+    alt: "Tower Bridge over the Thames under a sky of white clouds"
+  summary: Converted riverside warehouses, Maltby Street’s food market and a walk over Tower Bridge to the City.
+- name: Peckham
+  slug: peckham
+  photo:
+    image: images/neighbourhoods/peckham.jpg
+    alt: "A garden walk in Peckham Rye Park, its path covered in yellow leaves"
+  summary: Rye Lane, the Bussey Building and Peckham Rye Park; roomy Victorian houses on quiet streets off the high road.
+- name: Greenwich
+  slug: greenwich
+  photo:
+    image: images/neighbourhoods/greenwich.jpg
+    alt: "The Old Royal Naval College’s twin domes at the end of a long lawn"
+  summary: The park, the observatory and the river; Georgian houses by the market and new flats on the peninsula.

@@ -1,0 +1,203 @@
+# Nohead schema: nohead schema diff | push. Collections are keyed by slug,
+# fields by API key (renaming a key is a new field). Field order is kept.
+collections:
+  listings:
+    description: The homes for sale or to rent. A listing shows on the site while it's published.
+    public_search: true
+    fields:
+      title:
+        type: text
+        required: true
+        max_length: 120
+      slug:
+        type: text
+        required: true
+        description: The address of the listing's page, /listings/<slug>.
+        format: slug
+      deal:
+        type: enum
+        required: true
+        options:
+          - Sale
+          - Rent
+        search:
+          filterable: true
+      type:
+        type: enum
+        required: true
+        options:
+          - Flat
+          - House
+          - Townhouse
+          - Penthouse
+        search:
+          filterable: true
+      price:
+        type: integer
+        required: true
+        description: In pounds. The asking price for a sale; the rent per month.
+        min: 0
+        search:
+          filterable: true
+          sortable: true
+      bedrooms:
+        type: integer
+        required: true
+        description: 0 for a studio.
+        min: 0
+        search:
+          filterable: true
+          sortable: true
+      bathrooms:
+        type: integer
+        required: true
+        min: 1
+        search:
+          filterable: true
+      floor_area:
+        type: integer
+        required: true
+        description: In square metres.
+        min: 1
+        search:
+          filterable: true
+          sortable: true
+      neighbourhood:
+        type: relation
+        required: true
+        collection: neighbourhoods
+        search:
+          searchable:
+            - name
+          filterable: true
+          returned:
+            - name
+      address:
+        type: text
+        required: true
+        description: The street and number, shown on the listing's page.
+        max_length: 120
+      lat:
+        type: decimal
+        required: true
+        description: The home's latitude, for the map. Copy it from any map app.
+        min: -90
+        max: 90
+        search:
+          filterable: true
+      lng:
+        type: decimal
+        required: true
+        description: Its longitude.
+        min: -180
+        max: 180
+        search:
+          filterable: true
+      photos:
+        type: asset
+        required: true
+        multiple: true
+        description: The first is the listing's cover. Landscape, at least 1600 pixels wide.
+        accepted_types:
+          - image/*
+        search:
+          returned:
+            - image_url
+            - dimensions
+            - alt
+      agent:
+        type: relation
+        required: true
+        collection: agents
+        search:
+          searchable: false
+          returned: false
+      listed_on:
+        type: date
+        required: true
+        search:
+          sortable: true
+      summary:
+        type: long_text
+        required: true
+        description: One sentence, shown in lists and link previews.
+        max_length: 200
+      description:
+        type: rich_text
+        required: true
+        max_length: 10000
+        search:
+          returned: false
+  agents:
+    description: The agency's agents. Each listing has one, who answers its inquiries.
+    fields:
+      name:
+        type: text
+        required: true
+        max_length: 80
+      slug:
+        type: text
+        required: true
+        description: Identifies the agent; the seed matches agents by it.
+        format: slug
+      photo:
+        type: asset
+        required: true
+        description: A portrait, square or taller than wide.
+        accepted_types:
+          - image/*
+      phone:
+        type: text
+        required: true
+        max_length: 30
+      email:
+        type: text
+        required: true
+        format: email
+      bio:
+        type: long_text
+        required: true
+        max_length: 400
+  neighbourhoods:
+    description: The parts of the city the agency sells and lets in.
+    fields:
+      name:
+        type: text
+        required: true
+        max_length: 60
+      slug:
+        type: text
+        required: true
+        description: The address of its page, /neighbourhoods/<slug>.
+        format: slug
+      photo:
+        type: asset
+        required: true
+        accepted_types:
+          - image/*
+      summary:
+        type: long_text
+        required: true
+        max_length: 300
+  inquiries:
+    description: Questions sent from a listing's page. They stay unpublished, so only your team reads them.
+    fields:
+      listing:
+        type: relation
+        required: true
+        collection: listings
+      name:
+        type: text
+        required: true
+        max_length: 120
+      email:
+        type: text
+        required: true
+        format: email
+      phone:
+        type: text
+        max_length: 30
+      message:
+        type: long_text
+        required: true
+        max_length: 2000
