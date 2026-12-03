@@ -30,6 +30,7 @@ export interface Agent {
 
 /** A listing as its page shows it. */
 export interface ListingDetail extends ListingCard {
+  neighbourhoodSlug: string
   address: string
   listedOn: string
   summary: string
@@ -37,4 +38,12 @@ export interface ListingDetail extends ListingCard {
   description: string
   photos: Photo[]
   agent: Agent | null
+}
+
+/** A neighbourhood, with its photo. */
+export interface Neighbourhood {
+  name: string
+  slug: string
+  summary: string
+  photo: Photo | null
 }

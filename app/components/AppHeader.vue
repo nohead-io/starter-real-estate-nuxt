@@ -8,11 +8,12 @@ const section = computed(() => {
   if (route.path.startsWith("/listings/")) {
     return listingDeal.value === "Rent" ? "rent" : listingDeal.value === "Sale" ? "sale" : undefined
   }
+  if (route.path.startsWith("/neighbourhoods")) return "neighbourhoods"
   return undefined
 })
 /**
  * A section's link. On the section's own page it's the current page (active,
- * with aria-current); on a page within it (a home) it looks
+ * with aria-current); on a page within it (a home, a neighbourhood) it looks
  * the same, as Nuxt UI draws an active link, without claiming to be the page.
  */
 function link(label: string, to: string, key: string, page: boolean) {
@@ -27,6 +28,7 @@ function link(label: string, to: string, key: string, page: boolean) {
 const links = computed(() => [
   link("For sale", "/", "sale", route.path === "/"),
   link("To rent", "/rent", "rent", route.path === "/rent"),
+  link("Neighbourhoods", "/neighbourhoods", "neighbourhoods", route.path === "/neighbourhoods"),
 ])
 </script>
 

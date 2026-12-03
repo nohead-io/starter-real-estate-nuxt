@@ -46,10 +46,9 @@ useSeoMeta({
   <UContainer class="@container py-8">
     <UBreadcrumb
       :items="[
+        home.deal === 'Rent' ? { label: 'To rent', to: '/rent' } : { label: 'For sale', to: '/' },
         // Links back, not this page: Nuxt UI marks the last item current otherwise.
-        home.deal === 'Rent'
-          ? { label: 'To rent', to: '/rent', active: false }
-          : { label: 'For sale', to: '/', active: false },
+        { label: home.neighbourhood, to: `/neighbourhoods/${home.neighbourhoodSlug}`, active: false },
       ]"
     />
     <div class="mt-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">

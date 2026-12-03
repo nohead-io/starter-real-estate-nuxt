@@ -1,5 +1,5 @@
 import type { Asset, NoheadRecord } from "@nohead/sdk"
-import type { Agent, ListingCard, ListingDetail, Photo } from "#shared/types/listing"
+import type { Agent, ListingCard, ListingDetail, Neighbourhood, Photo } from "#shared/types/listing"
 
 /** A listing's fields, as nohead.schema.yaml has them. */
 export interface ListingData {
@@ -40,8 +40,9 @@ export interface NeighbourhoodData {
   summary: string
 }
 
-/** An agent embedded with `agent.photo`. */
+/** An agent or a neighbourhood read with `expand: ["photo"]`, or embedded with `agent.photo`. */
 export type AgentRecord = NoheadRecord<AgentData, { photo: Asset | null }>
+export type NeighbourhoodRecord = NoheadRecord<NeighbourhoodData, { photo: Asset | null }>
 
 /** What a listing's card expands: `expand: ["photos", "neighbourhood"]`. */
 export type CardExpansion = { photos: Asset[]; neighbourhood: NoheadRecord<NeighbourhoodData> | null }
@@ -86,6 +87,7 @@ export function detailOf(record: NoheadRecord<ListingData, DetailExpansion>): Li
   const { data, expanded } = record
   return {
     ...cardOf(record),
+    neighbourhoodSlug: expanded.neighbourhood?.data.slug ?? "",
     address: data.address,
     listedOn: data.listed_on,
     summary: data.summary,
@@ -93,4 +95,9 @@ export function detailOf(record: NoheadRecord<ListingData, DetailExpansion>): Li
     photos: expanded.photos.map(photoOf).filter((photo) => photo !== null),
     agent: expanded.agent && agentOf(expanded.agent),
   }
+}
+
+/** A neighbourhood, with its photo. */
+export function neighbourhoodOf({ data, expanded }: NeighbourhoodRecord): Neighbourhood {
+  return { name: data.name, slug: data.slug, summary: data.summary, photo: photoOf(expanded.photo) }
 }

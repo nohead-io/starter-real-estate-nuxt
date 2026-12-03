@@ -22,6 +22,13 @@ const page = computed(() => {
       link: { label: "See homes for sale", to: "/" },
     }
   }
+  if (path.startsWith("/neighbourhoods/")) {
+    return {
+      title: "No neighbourhood here",
+      text: "Sash & Brick sells and lets in six parts of London.",
+      link: { label: "See all neighbourhoods", to: "/neighbourhoods" },
+    }
+  }
   return {
     title: "Page not found",
     text: "There’s nothing at this address.",

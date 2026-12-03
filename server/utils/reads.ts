@@ -1,5 +1,6 @@
-import type { ListingCard, ListingDetail } from "#shared/types/listing"
-import type { CardExpansion, DetailExpansion, ListingData } from "./content"
+import type { ListingCard, ListingDetail, Neighbourhood } from "#shared/types/listing"
+import type { Asset } from "@nohead/sdk"
+import type { CardExpansion, DetailExpansion, ListingData, NeighbourhoodData } from "./content"
 
 // Every read of the site's content from Nohead, for the server routes. A read
 // that finds nothing returns undefined.
@@ -28,4 +29,42 @@ export async function readListing(slug: string): Promise<ListingDetail | undefin
   })
   const record = page.data[0]
   return record && detailOf(record)
+}
+
+/** Every neighbourhood, by name. */
+export async function readNeighbourhoods(): Promise<Neighbourhood[]> {
+  const neighbourhoods = []
+  for await (const record of useNohead().records.list<NeighbourhoodData, { photo: Asset | null }>(
+    "neighbourhoods",
+    {
+      sort: "name",
+      expand: ["photo"],
+    }
+  )) {
+    neighbourhoods.push(neighbourhoodOf(record))
+  }
+  return neighbourhoods
+}
+
+/** A neighbourhood, by slug, with its listings, newest first. */
+export async function readNeighbourhood(
+  slug: string
+): Promise<{ neighbourhood: Neighbourhood; listings: ListingCard[] } | undefined> {
+  const nohead = useNohead()
+  const page = await nohead.records.list<NeighbourhoodData, { photo: Asset | null }>("neighbourhoods", {
+    filter: { slug },
+    limit: 1,
+    expand: ["photo"],
+  })
+  const record = page.data[0]
+  if (!record) return undefined
+  const listings = []
+  for await (const listing of nohead.records.list<ListingData, CardExpansion>("listings", {
+    filter: { neighbourhood: record.id },
+    sort: "-listed_on",
+    expand: ["photos", "neighbourhood"],
+  })) {
+    listings.push(cardOf(listing))
+  }
+  return { neighbourhood: neighbourhoodOf(record), listings }
 }
