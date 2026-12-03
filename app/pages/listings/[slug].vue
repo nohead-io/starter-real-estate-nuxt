@@ -28,6 +28,8 @@ const facts = [
   { label: "Floor area", value: `${home.floorArea} m²`, icon: "i-lucide-ruler-dimension-line" },
 ]
 
+const agentFirstName = home.agent?.name.split(" ")[0] ?? "the agent"
+
 // The map beside the page flies to the home.
 showOnMap([{ slug: home.slug, lat: home.lat, lng: home.lng, label: shortPriceOf(home), title: home.title }], {
   single: true,
@@ -114,6 +116,23 @@ useSeoMeta({
             </div>
           </div>
           <AgentContact :phone="home.agent.phone" :email="home.agent.email" class="mt-4" />
+          <!-- The message form opens in a dialog, so the card stays short beside the description. -->
+          <UModal
+            :title="`Message ${agentFirstName}`"
+            :description="home.title"
+            :ui="{ content: 'max-w-md' }"
+          >
+            <UButton
+              :label="`Message ${agentFirstName}`"
+              icon="i-lucide-message-square"
+              size="lg"
+              block
+              class="mt-5"
+            />
+            <template #body>
+              <InquiryForm :listing="home.slug" :agent="agentFirstName" />
+            </template>
+          </UModal>
         </div>
       </aside>
     </div>

@@ -1,6 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  modules: ["@nuxt/eslint", "@nuxt/image", "@nuxt/ui"],
+  modules: ["@nuxt/eslint", "@nuxt/image", "@nuxt/ui", "@nuxtjs/turnstile"],
   css: ["~/assets/css/main.css"],
 
   // Nuxt 5's defaults already: typed pages and $fetch, case-sensitive routes.

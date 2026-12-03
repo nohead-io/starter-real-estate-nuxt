@@ -22,7 +22,7 @@ export interface ListingCard {
   cover: Photo | null
 }
 
-/** A listing's agent. */
+/** A listing's agent, who answers its inquiries. */
 export interface Agent {
   name: string
   phone: string
@@ -50,4 +50,16 @@ export interface Neighbourhood {
   slug: string
   summary: string
   photo: Photo | null
+}
+
+/** The fields a visitor fills in to ask about a listing. The server picks these, and nothing else. */
+export type InquiryField = "name" | "email" | "phone" | "message"
+
+/** What sending an inquiry came to. */
+export interface InquiryResult {
+  sent: boolean
+  /** A problem per field, in the API's words. */
+  errors?: Partial<Record<InquiryField, string>>
+  /** A problem with the whole form. */
+  error?: string
 }

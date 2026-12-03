@@ -32,6 +32,7 @@ export default defineAppConfig({
     breadcrumb: { slots: { separatorIcon: "size-4 text-dimmed" } },
     // Placeholders and checkbox edges that can be seen (Nuxt UI's are under 3:1).
     input: { slots: { base: "placeholder:text-muted" } },
+    textarea: { slots: { base: "placeholder:text-muted" } },
     // A disabled checkbox (a filter's choice with no home left) recedes further than Nuxt UI's 75%.
     checkbox: {
       slots: { base: "ring-(--ui-color-neutral-500)" },
