@@ -17,6 +17,8 @@ export interface ListingCard {
   bathrooms: number
   floorArea: number
   neighbourhood: string
+  lat: number
+  lng: number
   cover: Photo | null
 }
 
@@ -32,6 +34,8 @@ export interface Agent {
 export interface ListingDetail extends ListingCard {
   neighbourhoodSlug: string
   address: string
+  lat: number
+  lng: number
   listedOn: string
   summary: string
   /** The description as HTML, every text and attribute escaped by Nohead. */

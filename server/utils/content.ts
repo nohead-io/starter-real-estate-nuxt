@@ -68,6 +68,8 @@ export function cardOf({ data, expanded }: NoheadRecord<ListingData, CardExpansi
     bathrooms: data.bathrooms,
     floorArea: data.floor_area,
     neighbourhood: expanded.neighbourhood?.data.name ?? "",
+    lat: data.lat,
+    lng: data.lng,
     cover: photoOf(expanded.photos[0]),
   }
 }

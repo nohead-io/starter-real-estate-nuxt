@@ -1,5 +1,5 @@
 <script setup lang="ts">
-definePageMeta({ middleware: "listing-deal" })
+definePageMeta({ layout: "map", middleware: "listing-deal" })
 
 const route = useRoute("listings-slug")
 const { data: listing, error } = await useFetch(`/api/listings/${route.params.slug}`)
@@ -28,6 +28,11 @@ const facts = [
   { label: "Floor area", value: `${home.floorArea} m²`, icon: "i-lucide-ruler-dimension-line" },
 ]
 
+// The map beside the page flies to the home.
+showOnMap([{ slug: home.slug, lat: home.lat, lng: home.lng, label: shortPriceOf(home), title: home.title }], {
+  single: true,
+})
+
 useSeoMeta({
   title: `${home.title} · Sash & Brick`,
   description: home.summary,
@@ -43,7 +48,7 @@ useSeoMeta({
 </script>
 
 <template>
-  <UContainer class="@container py-8">
+  <div class="@container">
     <UBreadcrumb
       :items="[
         home.deal === 'Rent' ? { label: 'To rent', to: '/rent' } : { label: 'For sale', to: '/' },
@@ -126,5 +131,5 @@ useSeoMeta({
         real estate starter.
       </p>
     </div>
-  </UContainer>
+  </div>
 </template>

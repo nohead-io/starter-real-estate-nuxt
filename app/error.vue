@@ -2,7 +2,8 @@
 import type { NuxtError } from "#app"
 
 // The site's page for an address it can't show (a sold home's old link,
-// a mistyped one) and for its own errors, in the site's layout.
+// a mistyped one) and for its own errors, in the site's plain layout: a
+// missing home's address would otherwise get an empty map.
 const props = defineProps<{ error: NuxtError }>()
 const route = useRoute()
 
@@ -41,7 +42,7 @@ useSeoMeta({ title: () => `${page.value.title} · Sash & Brick` })
 
 <template>
   <UApp>
-    <NuxtLayout>
+    <NuxtLayout name="default">
       <UContainer class="py-24">
         <h1 class="text-2xl font-semibold text-balance text-highlighted sm:text-3xl">{{ page.title }}</h1>
         <p class="mt-3 text-lg text-muted">{{ page.text }}</p>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { ListingCard } from "#shared/types/listing"
 
-defineProps<{
+const props = defineProps<{
   listing: ListingCard
   /** Load the cover now, not as it nears the view. */
   eager?: boolean
@@ -10,10 +10,23 @@ defineProps<{
   /** The title's heading level: 3 under a page's own h2. */
   level?: 2 | 3
 }>()
+
+// Pointing at a card, or tabbing to it, makes its tag stand out on the map.
+const mapView = useMapView()
+const highlight = (on: boolean) => {
+  if (on) mapView.value.highlighted = props.listing.slug
+  else if (mapView.value.highlighted === props.listing.slug) mapView.value.highlighted = undefined
+}
 </script>
 
 <template>
-  <article class="group relative">
+  <article
+    class="group relative"
+    @mouseenter="highlight(true)"
+    @mouseleave="highlight(false)"
+    @focusin="highlight(true)"
+    @focusout="highlight(false)"
+  >
     <div v-if="listing.cover" :class="PHOTO_FRAME" class="aspect-3/2">
       <NuxtImg
         :src="listing.cover.url"

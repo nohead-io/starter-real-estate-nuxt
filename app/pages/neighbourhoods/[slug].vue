@@ -1,4 +1,6 @@
 <script setup lang="ts">
+definePageMeta({ layout: "map" })
+
 const route = useRoute("neighbourhoods-slug")
 const { data, error } = await useFetch(`/api/neighbourhoods/${route.params.slug}`)
 // A 404 only for a place that isn't there: a read that failed keeps its own status.
@@ -8,6 +10,16 @@ if (!data.value) {
 }
 
 const { neighbourhood, listings } = data.value
+showOnMap(
+  listings.map((listing) => ({
+    slug: listing.slug,
+    lat: listing.lat,
+    lng: listing.lng,
+    label: shortPriceOf(listing),
+    title: listing.title,
+  }))
+)
+
 useSeoMeta({
   title: `Homes in ${neighbourhood.name} · Sash & Brick`,
   description: neighbourhood.summary,
@@ -23,10 +35,10 @@ useSeoMeta({
 </script>
 
 <template>
-  <UContainer class="@container py-8">
-    <!-- The photo to the container's edges, darkened towards the bottom, where the text sits. -->
+  <div class="@container">
+    <!-- The photo to the pane's edges, darkened towards the bottom, where the text sits. -->
     <header
-      class="relative -mx-4 -mt-8 flex min-h-80 items-end overflow-hidden bg-elevated sm:-mx-6 lg:-mx-8 lg:min-h-104"
+      class="relative -mx-4 -mt-8 flex min-h-80 items-end overflow-hidden bg-elevated sm:-mx-6 lg:-mx-10 lg:min-h-104"
     >
       <NuxtImg
         v-if="neighbourhood.photo"
@@ -36,13 +48,13 @@ useSeoMeta({
         height="800"
         fit="cover"
         format="webp"
-        sizes="100vw"
+        sizes="100vw lg:67vw"
         loading="eager"
         fetchpriority="high"
         class="absolute inset-0 size-full object-cover"
       />
       <div class="absolute inset-0 bg-linear-to-t from-black/80 via-black/35 to-black/0" aria-hidden="true" />
-      <div class="relative w-full px-4 pt-24 pb-8 sm:px-6 lg:px-8">
+      <div class="relative w-full px-4 pt-24 pb-8 sm:px-6 lg:px-10">
         <UBreadcrumb
           :items="[{ label: 'Neighbourhoods', to: '/neighbourhoods', active: false }]"
           :ui="{ link: 'text-white/85 hover:text-white' }"
@@ -61,5 +73,5 @@ useSeoMeta({
         <ListingCard :listing="listing" :level="3" />
       </li>
     </ul>
-  </UContainer>
+  </div>
 </template>

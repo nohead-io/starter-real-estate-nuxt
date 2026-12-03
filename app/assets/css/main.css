@@ -64,3 +64,22 @@
 html {
   scroll-padding-top: calc(var(--ui-header-height) + 1rem);
 }
+
+/* MapLibre's controls, in the dark theme's colours. */
+.dark .maplibregl-ctrl-group {
+  background: var(--ui-bg);
+  box-shadow: 0 0 0 1px var(--ui-border);
+}
+.dark .maplibregl-ctrl-group button + button {
+  border-top-color: var(--ui-border);
+}
+.dark .maplibregl-ctrl-icon {
+  filter: invert(1);
+}
+.dark .maplibregl-ctrl-attrib {
+  background: color-mix(in oklab, var(--ui-bg) 80%, transparent);
+  color: var(--ui-text-muted);
+}
+.dark .maplibregl-ctrl-attrib a {
+  color: inherit;
+}
