@@ -30,8 +30,26 @@ export default defineAppConfig({
     },
     // A small, quiet chevron between the crumbs: it separates, the links speak.
     breadcrumb: { slots: { separatorIcon: "size-4 text-dimmed" } },
+    // Placeholders and checkbox edges that can be seen (Nuxt UI's are under 3:1).
+    input: { slots: { base: "placeholder:text-muted" } },
+    // A disabled checkbox (a filter's choice with no home left) recedes further than Nuxt UI's 75%.
+    checkbox: {
+      slots: { base: "ring-(--ui-color-neutral-500)" },
+      variants: { disabled: { true: { root: "opacity-50" } } },
+    },
+    radioGroup: {
+      slots: { base: "ring-(--ui-color-neutral-500)" },
+      variants: { disabled: { true: { item: "opacity-50" } } },
+    },
     // The close button centred on a two-line header, its icon on the header's
     // side padding; a long title or description wraps before it.
     modal: { slots: { close: "top-6 end-2.5 sm:end-4.5", wrapper: "pe-8" } },
+    // Menus float on a soft shadow with a faint edge.
+    popover: {
+      slots: {
+        content:
+          "bg-white dark:bg-(--ui-color-neutral-900) ring-black/5 dark:ring-white/10 shadow-xl shadow-black/8",
+      },
+    },
   },
 })

@@ -1,4 +1,4 @@
-/** A card's cover as Nuxt Image asks for it (ListingCard). */
+/** A card's cover as Nuxt Image asks for it: ListingCard shows it, SearchResults loads it ahead. */
 export const CARD_IMAGE = {
   width: 600,
   height: 400,

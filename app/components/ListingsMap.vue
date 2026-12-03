@@ -4,6 +4,13 @@
 // <ClientOnly>. MapLibre loads with it, not with the page.
 import type * as MapLibre from "maplibre-gl"
 
+export interface MapBounds {
+  south: number
+  west: number
+  north: number
+  east: number
+}
+
 export interface MapListing {
   slug: string
   lat: number
@@ -18,8 +25,15 @@ const props = defineProps<{
   listings: MapListing[]
   /** For one listing's page: a closer view, and no links. */
   single?: boolean
+  /** Keep the view where the visitor moved it when the listings change, rather than fit them. */
+  keepView?: boolean
   /** The slug of a listing to make stand out: its card is under the pointer or keyboard. */
   highlighted?: string
+}>()
+
+const emit = defineEmits<{
+  /** The area in view, after each move: south-west and north-east corners. */
+  bounds: [MapBounds]
 }>()
 
 const container = useTemplateRef("container")
@@ -105,12 +119,28 @@ function fit(moving = true) {
   }
   const bounds = new maplibregl.LngLatBounds()
   for (const listing of props.listings) bounds.extend([listing.lng, listing.lat])
-  // Clear of the zoom buttons (top right) and the credits (bottom).
+  // Clear of the search-area box (top left), the zoom buttons (top right),
+  // and the credits, with the List button above them below desktop widths
+  // (app/layouts/map.vue). On a short map, such as a phone on its side, both
+  // shrink in proportion, keeping the middle half for the homes.
+  const top = 72
+  const bottom = matchMedia("(min-width: 1024px)").matches ? 72 : 112
+  const scale = Math.min(1, container.value!.clientHeight / 2 / (top + bottom))
   map.fitBounds(bounds, {
-    padding: { top: 48, right: 72, bottom: 72, left: 48 },
+    padding: { top: top * scale, right: 72, bottom: bottom * scale, left: 48 },
     maxZoom: 15,
     animate,
     duration: 600,
+  })
+}
+
+function emitBounds() {
+  const bounds = map!.getBounds()
+  emit("bounds", {
+    south: bounds.getSouth(),
+    west: bounds.getWest(),
+    north: bounds.getNorth(),
+    east: bounds.getEast(),
   })
 }
 
@@ -132,6 +162,7 @@ onMounted(async () => {
     attributionControl: { compact: true },
   })
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right")
+  map.on("moveend", emitBounds)
   map.on("zoom", declutter)
   // The map can start hidden (phones open it over the page): when it gets a
   // size, it redraws, and fits the listings if it had none before.
@@ -152,7 +183,7 @@ watch(
   () => {
     if (!map) return
     drawMarkers()
-    fit()
+    if (!props.keepView) fit()
   }
 )
 watch(() => props.highlighted, highlight)

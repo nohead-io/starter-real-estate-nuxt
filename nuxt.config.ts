@@ -7,6 +7,10 @@ export default defineNuxtConfig({
   future: { compatibilityVersion: 5 },
   compatibilityDate: "2026-11-25",
 
+  // Nuxt 5's defaults compile Vue's Options API out; Vue InstantSearch's
+  // components are written with it.
+  vue: { optionsApi: true },
+
   // The seed script is type-checked with nuxt.config, as Node code.
   typescript: {
     nodeTsConfig: { include: ["../scripts/**/*"], compilerOptions: { types: ["node"] } },

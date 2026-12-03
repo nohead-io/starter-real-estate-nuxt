@@ -68,3 +68,9 @@ export async function readNeighbourhood(
   }
   return { neighbourhood: neighbourhoodOf(record), listings }
 }
+
+/** The listings' public search index name, read with the site's key (it needs the schema:read scope). */
+export async function readSearchIndex(): Promise<string> {
+  const { index } = await useNohead().collections.searchIndex.get("listings")
+  return index
+}

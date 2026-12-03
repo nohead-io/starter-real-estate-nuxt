@@ -41,8 +41,20 @@ onBeforeUnmount(() => removeEventListener("keydown", closeOnEscape))
         :class="open ? 'fixed inset-x-0 top-(--ui-header-height) bottom-0 z-40' : 'hidden'"
       >
         <ClientOnly>
-          <ListingsMap :listings="view.listings" :single="view.single" :highlighted="view.highlighted" />
+          <ListingsMap
+            :listings="view.listings"
+            :single="view.single"
+            :highlighted="view.highlighted"
+            :keep-view="view.searchArea"
+            @bounds="view.bounds = $event"
+          />
         </ClientOnly>
+        <div
+          v-if="view.searchable"
+          class="absolute start-3 top-3 rounded-md bg-default/95 px-3 py-2 shadow ring ring-default"
+        >
+          <UCheckbox v-model="view.searchArea" label="Search as I move the map" />
+        </div>
       </aside>
     </div>
     <!-- Phones and tablets: the map's button, at the bottom, over the page and the open map. -->

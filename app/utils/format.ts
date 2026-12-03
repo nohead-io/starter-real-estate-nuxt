@@ -15,6 +15,11 @@ export function priceOf({ price, deal }: { price: number; deal: "Sale" | "Rent" 
   return deal === "Rent" ? `${pounds.format(price)} a\u00a0month` : pounds.format(price)
 }
 
+/** An amount short enough for a filter: £1.65m for a house, £2,350 for a rent. */
+export function amountOf(price: number) {
+  return price >= 100_000 ? short.format(price) : pounds.format(price)
+}
+
 /** A price short enough for a map's tag: £1.65M, or £2,350 pcm. */
 export function shortPriceOf({ price, deal }: { price: number; deal: "Sale" | "Rent" }) {
   return deal === "Rent" ? `${pounds.format(price)} pcm` : short.format(price)
