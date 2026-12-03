@@ -50,6 +50,9 @@ export type CardExpansion = { photos: Asset[]; neighbourhood: NoheadRecord<Neigh
 /** What a listing's page expands: its card's, and its agent with the agent's photo (`agent.photo`). */
 export type DetailExpansion = CardExpansion & { agent: AgentRecord | null }
 
+/** A listing as its page reads it. */
+export type ListingRecord = NoheadRecord<ListingData, DetailExpansion>
+
 /** An asset as a photo, if it's an image. */
 export function photoOf(asset: Asset | null | undefined): Photo | null {
   if (!asset?.image_url || !asset.width || !asset.height) return null
@@ -85,7 +88,7 @@ export function agentOf({ data, expanded }: AgentRecord): Agent {
 }
 
 /** A listing, read with its rich text as HTML, for its page. */
-export function detailOf(record: NoheadRecord<ListingData, DetailExpansion>): ListingDetail {
+export function detailOf(record: ListingRecord): ListingDetail {
   const { data, expanded } = record
   return {
     ...cardOf(record),

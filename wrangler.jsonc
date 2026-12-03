@@ -1,6 +1,7 @@
-// Cloudflare Workers: the Nuxt server (Nitro's cloudflare_module preset)
-// renders the pages; the built assets are served as they are. Workers Builds
-// runs `pnpm build`, then `wrangler deploy`.
+// Cloudflare Workers: the pre-rendered pages and the built assets are served
+// as files, and the Nuxt server (Nitro's cloudflare_module preset) renders the
+// rest and takes the question form's messages. Workers Builds runs
+// `pnpm build`, then `wrangler deploy`.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "starter-real-estate-nuxt",
@@ -9,6 +10,9 @@
   "assets": {
     "directory": "./.output/public",
     "binding": "ASSETS",
+    // A page built as /listings/x/index.html is served at /listings/x, the
+    // address the site links to, and /listings/x/ redirects there.
+    "html_handling": "drop-trailing-slash",
   },
   "observability": {
     "enabled": true,
