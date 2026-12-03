@@ -12,6 +12,11 @@ export default defineNuxtConfig({
     nodeTsConfig: { include: ["../scripts/**/*"], compilerOptions: { types: ["node"] } },
   },
 
+  // Icons are bundled with the server, not fetched from Iconify's API.
+  icon: {
+    serverBundle: { collections: ["lucide"] },
+  },
+
   // Images come from Nohead's image CDN, which resizes each asset by its
   // address (app/providers/nohead.ts).
   image: {

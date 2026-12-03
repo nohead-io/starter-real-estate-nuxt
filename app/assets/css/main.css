@@ -1,2 +1,66 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
+
+@theme {
+  --font-sans: "Bricolage Grotesque", sans-serif;
+}
+
+/*
+ * The theme builder's settings (ui.nuxt.com/theme), unlayered so they win
+ * over Nuxt UI's theme: a 0.375rem radius, and gray-50 for highlights in
+ * dark mode. The page stays white. The brand colour is monochrome: near-black
+ * on white, near-white on the dark background, so buttons, checkboxes and
+ * focus rings read as ink. Errors stay red, at a shade that passes as text.
+ */
+:root {
+  --ui-radius: 0.375rem;
+}
+/* Light mode only: on :root alone they'd apply in dark mode too. */
+:root:not(.dark) {
+  --ui-text-inverted: var(--ui-color-neutral-50);
+  --ui-primary: var(--ui-color-primary-900);
+  --ui-error: var(--ui-color-error-600);
+}
+.dark {
+  --ui-bg-inverted: var(--ui-color-neutral-50);
+  --ui-text-highlighted: var(--ui-color-neutral-50);
+  --ui-border-inverted: var(--ui-color-neutral-50);
+  --ui-primary: var(--ui-color-primary-50);
+  --ui-error: var(--ui-color-error-400);
+}
+
+/*
+ * Nuxt UI's focus halo is drawn at 25%: on buttons and links it's all there
+ * is, too faint to see, so draw it at full strength. Text fields keep their
+ * own: a solid ring in the brand colour, with the faint halo outside it.
+ */
+:focus-visible:not(input, textarea, [role="combobox"]),
+:focus-visible::before {
+  outline-color: var(--ui-primary);
+}
+
+/*
+ * The phone menu's links fade down into place as it opens, each 40ms after
+ * the one above it (sibling-index(); where it isn't supported, together).
+ * They stay still with reduced motion.
+ */
+@keyframes menu-link-in {
+  from {
+    opacity: 0;
+    translate: 0 -0.5rem;
+  }
+}
+.menu-links > * {
+  animation: menu-link-in 300ms var(--ease-out) both;
+  animation-delay: calc((sibling-index() - 1) * 40ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-links > * {
+    animation: none;
+  }
+}
+
+/* What the keyboard focuses never hides under the sticky header. */
+html {
+  scroll-padding-top: calc(var(--ui-header-height) + 1rem);
+}
