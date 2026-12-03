@@ -9,6 +9,7 @@ const section = computed(() => {
     return listingDeal.value === "Rent" ? "rent" : listingDeal.value === "Sale" ? "sale" : undefined
   }
   if (route.path.startsWith("/neighbourhoods")) return "neighbourhoods"
+  if (route.path === "/about") return "about"
   return undefined
 })
 /**
@@ -30,18 +31,22 @@ const links = computed(() => [
   link("To rent", "/rent", "rent", route.path === "/rent"),
   link("Neighbourhoods", "/neighbourhoods", "neighbourhoods", route.path === "/neighbourhoods"),
 ])
+const about = computed(() => link("About", "/about", "about", true))
 </script>
 
 <template>
   <UHeader title="Sash & Brick" to="/" :ui="{ container: 'max-w-none' }">
     <UNavigationMenu :items="links" />
+    <template #right>
+      <UNavigationMenu :items="[about]" class="hidden lg:flex" />
+    </template>
     <template #body>
       <!--
         The phone menu has the screen: larger links, easier to tap, dropping in
         one after another as it opens (menu-links, app/assets/css/main.css).
       -->
       <UNavigationMenu
-        :items="links"
+        :items="[...links, about]"
         orientation="vertical"
         class="-mx-2.5"
         :ui="{ list: 'menu-links', link: 'px-3 py-3 text-xl font-semibold' }"

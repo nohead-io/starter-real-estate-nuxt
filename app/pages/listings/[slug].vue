@@ -148,6 +148,7 @@ useSeoMeta({
           >Nohead’s<span class="sr-only"> (opens in a new tab)</span></ULink
         >
         real estate starter.
+        <ULink to="/about" class="text-highlighted underline underline-offset-4">About this site</ULink>
       </p>
     </div>
   </div>

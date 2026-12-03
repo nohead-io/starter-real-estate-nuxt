@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// An agent's phone and email, as links, in a home's agent card.
+// An agent's phone and email, as links: on the about page and in a home's agent card.
 // The icons keep their size, and a long email breaks rather than overflow.
 const props = defineProps<{ phone: string; email: string }>()
 

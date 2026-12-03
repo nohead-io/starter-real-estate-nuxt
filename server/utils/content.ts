@@ -81,8 +81,10 @@ export function cardOf({ data, expanded }: NoheadRecord<ListingData, CardExpansi
 export function agentOf({ data, expanded }: AgentRecord): Agent {
   return {
     name: data.name,
+    slug: data.slug,
     phone: data.phone,
     email: data.email,
+    bio: data.bio,
     photo: photoOf(expanded.photo),
   }
 }

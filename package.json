@@ -40,5 +40,24 @@
     "wrangler": "^4.170.0",
     "yaml": "^2.9.1"
   },
-  "packageManager": "pnpm@12.9.1"
+  "packageManager": "pnpm@12.9.1",
+  "cloudflare": {
+    "bindings": {
+      "NOHEAD_API_KEY": {
+        "description": "A Nohead API key with **Published records only** on and the **Read records**, **Read assets** and **Read schema** scopes ([Keys](https://github.com/nohead-io/starter-real-estate-nuxt#keys))."
+      },
+      "NOHEAD_SEARCH_TOKEN": {
+        "description": "A search token from your Nohead project's **Search tokens** page."
+      },
+      "NOHEAD_FORM_KEY": {
+        "description": "A second Nohead API key, for the question form: only the **Write records** scope, with **Published records only** off."
+      },
+      "NUXT_PUBLIC_TURNSTILE_SITE_KEY": {
+        "description": "Optional: a [Turnstile widget](https://developers.cloudflare.com/turnstile/get-started/)'s site key, to check the question form's visitors."
+      },
+      "NUXT_TURNSTILE_SECRET_KEY": {
+        "description": "Optional: the same Turnstile widget's secret key."
+      }
+    }
+  }
 }

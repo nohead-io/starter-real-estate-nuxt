@@ -1,6 +1,7 @@
-import type { ListingCard, ListingDetail, Neighbourhood } from "#shared/types/listing"
+import type { Agent, ListingCard, ListingDetail, Neighbourhood } from "#shared/types/listing"
 import type { Asset, RecordListParams } from "@nohead/sdk"
 import type {
+  AgentData,
   CardExpansion,
   DetailExpansion,
   ListingData,
@@ -140,6 +141,19 @@ export async function readNeighbourhood(
     listings.push(cardOf(listing))
   }
   return { neighbourhood: neighbourhoodOf(record), listings }
+}
+
+/** The agency's agents, by name, with their photos. */
+export async function readAgents(): Promise<Agent[]> {
+  const agents = []
+  for await (const record of useNohead().records.list<AgentData, { photo: Asset | null }>("agents", {
+    sort: "name",
+    limit: PAGE_SIZE,
+    expand: ["photo"],
+  })) {
+    agents.push(agentOf(record))
+  }
+  return agents
 }
 
 /** The listings' public search index name, read with the site's key (it needs the schema:read scope). */

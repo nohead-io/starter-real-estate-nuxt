@@ -25,8 +25,10 @@ export interface ListingCard {
 /** A listing's agent, who answers its inquiries. */
 export interface Agent {
   name: string
+  slug: string
   phone: string
   email: string
+  bio: string
   photo: Photo | null
 }
 

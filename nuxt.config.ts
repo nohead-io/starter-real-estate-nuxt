@@ -39,8 +39,8 @@ export default defineNuxtConfig({
     },
   },
 
-  // The site's address, for canonical links and share images: a pre-rendered
-  // page has no request to read it from.
+  // The site's address, for canonical links, share images, the sitemap and
+  // robots.txt: a pre-rendered page has no request to read it from.
   runtimeConfig: {
     public: { siteUrl: "" },
   },
@@ -60,7 +60,7 @@ export default defineNuxtConfig({
     preset: "cloudflare_module",
     prerender: {
       crawlLinks: prerender,
-      routes: prerender ? ["/"] : [],
+      routes: prerender ? ["/", "/sitemap.xml", "/robots.txt"] : [],
       // A page that fails to render fails the build, rather than going missing.
       failOnError: true,
     },
