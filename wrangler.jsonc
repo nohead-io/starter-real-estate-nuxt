@@ -17,4 +17,7 @@
   "observability": {
     "enabled": true,
   },
+  // Workers Builds gives every other branch a preview. It needs this block, even
+  // empty; a preview gets none of the site's secrets.
+  "previews": {},
 }
