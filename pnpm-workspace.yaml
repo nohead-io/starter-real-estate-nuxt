@@ -2,3 +2,9 @@ allowBuilds:
   esbuild: false
   vue-demi: false
   workerd: false
+overrides:
+  # Nitro's build tools ask for tar 7 and minimatch 10, whose fixes are only in
+  # the next majors. Drop each once its parent moves. node-pre-gyp can't unpack
+  # downloads with tar 8; here it only looks up paths, for @vercel/nft.
+  "@mapbox/node-pre-gyp>tar": ^8.1.10
+  "readdir-glob>minimatch": ^11.0.18
