@@ -317,7 +317,6 @@ const words = computed(() => (typeof route.query.q === "string" ? route.query.q.
     :index-name="indexName"
     :initial-ui-state="initialUiState"
     :on-state-change="onStateChange"
-    :future="{ preserveSharedStateOnUnmount: true }"
   >
     <AisConfigure :filters="filters" :hits-per-page.camel="48" />
     <SearchInstance @instance="setInstance" />
