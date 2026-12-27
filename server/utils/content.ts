@@ -1,57 +1,22 @@
 import type { Asset, NoheadRecord } from "@nohead/sdk"
 import type { Agent, ListingCard, ListingDetail, Neighbourhood, Photo } from "#shared/types/listing"
-
-/** A listing's fields, as nohead.schema.yaml has them. */
-export interface ListingData {
-  title: string
-  slug: string
-  deal: "Sale" | "Rent"
-  type: string
-  price: number
-  bedrooms: number
-  bathrooms: number
-  floor_area: number
-  neighbourhood: string
-  address: string
-  lat: number
-  lng: number
-  photos: string[]
-  agent: string
-  listed_on: string
-  summary: string
-  description: string
-}
-
-/** An agent's fields. */
-export interface AgentData {
-  name: string
-  slug: string
-  photo: string
-  phone: string
-  email: string
-  bio: string
-}
-
-/** A neighbourhood's fields. */
-export interface NeighbourhoodData {
-  name: string
-  slug: string
-  photo: string
-  summary: string
-}
+import type { AgentsData, ListingsData, NeighbourhoodsData } from "~~/nohead-types"
 
 /** An agent or a neighbourhood read with `expand: ["photo"]`, or embedded with `agent.photo`. */
-export type AgentRecord = NoheadRecord<AgentData, { photo: Asset | null }>
-export type NeighbourhoodRecord = NoheadRecord<NeighbourhoodData, { photo: Asset | null }>
+export type AgentRecord = NoheadRecord<AgentsData, { photo: Asset | null }>
+export type NeighbourhoodRecord = NoheadRecord<NeighbourhoodsData, { photo: Asset | null }>
 
 /** What a listing's card expands: `expand: ["photos", "neighbourhood"]`. */
-export type CardExpansion = { photos: Asset[]; neighbourhood: NoheadRecord<NeighbourhoodData> | null }
+export type CardExpansion = { photos: Asset[]; neighbourhood: NoheadRecord<NeighbourhoodsData> | null }
 
 /** What a listing's page expands: its card's, and its agent with the agent's photo (`agent.photo`). */
 export type DetailExpansion = CardExpansion & { agent: AgentRecord | null }
 
-/** A listing as its page reads it. */
-export type ListingRecord = NoheadRecord<ListingData, DetailExpansion>
+/** A listing as a card reads it: without its description, which no card shows. */
+export type CardData = Omit<ListingsData<unknown>, "description">
+
+/** A listing as its page reads it, with its description as HTML. */
+export type ListingRecord = NoheadRecord<ListingsData<string>, DetailExpansion>
 
 /** An asset as a photo, if it's an image. */
 export function photoOf(asset: Asset | null | undefined): Photo | null {
@@ -60,7 +25,7 @@ export function photoOf(asset: Asset | null | undefined): Photo | null {
 }
 
 /** A listing as a card. */
-export function cardOf({ data, expanded }: NoheadRecord<ListingData, CardExpansion>): ListingCard {
+export function cardOf({ data, expanded }: NoheadRecord<CardData, CardExpansion>): ListingCard {
   return {
     slug: data.slug,
     title: data.title,

@@ -1,21 +1,14 @@
 import type { ExpandedAsset, ExpandedRecord, SearchHit } from "@nohead/sdk/search"
 import type { ListingCard } from "#shared/types/listing"
+import type { ListingsData, NeighbourhoodsData } from "~~/nohead-types"
 
 /** A listing as public search returns it: its fields, its neighbourhood's name and its photos. */
 export type ListingHit = SearchHit<
-  {
-    slug: string
-    title: string
-    deal: "Sale" | "Rent"
-    type: string
-    price: number
-    bedrooms: number
-    bathrooms: number
-    floor_area: number
-    lat: number
-    lng: number
-  },
-  { neighbourhood: ExpandedRecord<{ name: string }> | null; photos: ExpandedAsset[] }
+  Pick<
+    ListingsData<string>,
+    "slug" | "title" | "deal" | "type" | "price" | "bedrooms" | "bathrooms" | "floor_area" | "lat" | "lng"
+  >,
+  { neighbourhood: ExpandedRecord<Pick<NeighbourhoodsData, "name">> | null; photos: ExpandedAsset[] }
 >
 
 /** A search hit as a card, like the server's own: everything it shows comes in the hit. */
