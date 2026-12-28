@@ -1,14 +1,7 @@
 import type { Agent, ListingCard, ListingDetail, Neighbourhood } from "#shared/types/listing"
 import type { Asset, RecordListParams } from "@nohead/sdk"
-import type {
-  AgentData,
-  CardExpansion,
-  DetailExpansion,
-  ListingData,
-  ListingRecord,
-  NeighbourhoodData,
-  NeighbourhoodRecord,
-} from "./content"
+import type { AgentsData, ListingsData, NeighbourhoodsData } from "~~/nohead-types"
+import type { CardData, CardExpansion, DetailExpansion, ListingRecord, NeighbourhoodRecord } from "./content"
 
 // Every read of the site's content from Nohead, for the server's routes.
 // Pre-rendered pages read once, when the site is built, and share one read of
@@ -40,14 +33,14 @@ function readForBuild() {
     const nohead = useNohead()
     const [listings, neighbourhoods] = await Promise.all([
       Array.fromAsync(
-        nohead.records.list<ListingData, DetailExpansion>("listings", {
+        nohead.records.list<ListingsData<string>, DetailExpansion>("listings", {
           sort: "-listed_on",
           limit: PAGE_SIZE,
           ...DETAIL,
         })
       ),
       Array.fromAsync(
-        nohead.records.list<NeighbourhoodData, { photo: Asset | null }>("neighbourhoods", {
+        nohead.records.list<NeighbourhoodsData, { photo: Asset | null }>("neighbourhoods", {
           sort: "name",
           limit: PAGE_SIZE,
           expand: ["photo"],
@@ -68,7 +61,7 @@ export async function readListings(deal?: "Sale" | "Rent"): Promise<ListingCard[
     return listings.filter((listing) => !deal || listing.data.deal === deal).map(cardOf)
   }
   const listings = []
-  for await (const record of useNohead().records.list<ListingData, CardExpansion>("listings", {
+  for await (const record of useNohead().records.list<CardData, CardExpansion>("listings", {
     filter: deal ? { deal } : {},
     sort: "-listed_on",
     limit: PAGE_SIZE,
@@ -84,7 +77,7 @@ export async function readListing(slug: string): Promise<ListingDetail | undefin
   const record = import.meta.prerender
     ? (await readForBuild()).listings.find((listing) => listing.data.slug === slug)
     : (
-        await useNohead().records.list<ListingData, DetailExpansion>("listings", {
+        await useNohead().records.list<ListingsData<string>, DetailExpansion>("listings", {
           filter: { slug },
           limit: 1,
           ...DETAIL,
@@ -97,7 +90,7 @@ export async function readListing(slug: string): Promise<ListingDetail | undefin
 export async function readNeighbourhoods(): Promise<Neighbourhood[]> {
   if (import.meta.prerender) return (await readForBuild()).neighbourhoods.map(neighbourhoodOf)
   const neighbourhoods = []
-  for await (const record of useNohead().records.list<NeighbourhoodData, { photo: Asset | null }>(
+  for await (const record of useNohead().records.list<NeighbourhoodsData, { photo: Asset | null }>(
     "neighbourhoods",
     {
       sort: "name",
@@ -124,7 +117,7 @@ export async function readNeighbourhood(
     }
   }
   const nohead = useNohead()
-  const page = await nohead.records.list<NeighbourhoodData, { photo: Asset | null }>("neighbourhoods", {
+  const page = await nohead.records.list<NeighbourhoodsData, { photo: Asset | null }>("neighbourhoods", {
     filter: { slug },
     limit: 1,
     expand: ["photo"],
@@ -132,7 +125,7 @@ export async function readNeighbourhood(
   const record = page.data[0]
   if (!record) return undefined
   const listings = []
-  for await (const listing of nohead.records.list<ListingData, CardExpansion>("listings", {
+  for await (const listing of nohead.records.list<CardData, CardExpansion>("listings", {
     filter: { neighbourhood: record.id },
     sort: "-listed_on",
     limit: PAGE_SIZE,
@@ -146,7 +139,7 @@ export async function readNeighbourhood(
 /** The agency's agents, by name, with their photos. */
 export async function readAgents(): Promise<Agent[]> {
   const agents = []
-  for await (const record of useNohead().records.list<AgentData, { photo: Asset | null }>("agents", {
+  for await (const record of useNohead().records.list<AgentsData, { photo: Asset | null }>("agents", {
     sort: "name",
     limit: PAGE_SIZE,
     expand: ["photo"],
