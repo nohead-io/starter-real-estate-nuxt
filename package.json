@@ -47,10 +47,10 @@
         "description": "A Nohead API key with **Published records only** on and the **Read records**, **Read assets** and **Read schema** scopes ([Keys](https://github.com/nohead-io/starter-real-estate-nuxt#keys))."
       },
       "NOHEAD_SEARCH_TOKEN": {
-        "description": "A search token from your Nohead project's **Search tokens** page."
+        "description": "Optional, for search and filters: a search token from your Nohead project's **Search tokens** page."
       },
       "NOHEAD_FORM_KEY": {
-        "description": "A second Nohead API key, for the question form: only the **Write records** scope, with **Published records only** off."
+        "description": "Optional, for the question form: a second Nohead API key, with only the **Write and publish records** scope and **Published records only** off."
       },
       "NUXT_PUBLIC_TURNSTILE_SITE_KEY": {
         "description": "Optional: a [Turnstile widget](https://developers.cloudflare.com/turnstile/get-started/)'s site key, to check the question form's visitors."

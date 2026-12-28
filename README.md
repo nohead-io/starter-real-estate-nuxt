@@ -35,41 +35,46 @@ pnpm nohead schema push   # change it
 
 ## The demo content
 
-[`scripts/seed.ts`](scripts/seed.ts) uploads the demo content in `seed/` to a project and publishes it: the neighbourhoods, the agents and the listings, with their photos. Push the schema first, then run it with an API key that has the `records:read`, `records:write` and `assets:write` scopes:
+[`scripts/seed.ts`](scripts/seed.ts) uploads the demo content in `seed/` to a project and publishes it: the neighbourhoods, the agents and the listings, with their photos. Push the schema first, then run it with a key of its own that can write: under **API keys**, create one with **Published records only** off and the **Read records**, **Write and publish records** and **Upload assets** scopes.
 
 ```bash
-NOHEAD_API_KEY=... pnpm seed
+NOHEAD_SEED_KEY=nohead_sk_... pnpm seed
 ```
+
+Revoke the key when you're done: the site doesn't use it.
 
 It creates what's missing and leaves what's already there alone, matched by slug, so running it again is safe and never overwrites your edits.
 
 ## Keys
 
-The site needs these from your Nohead project, set in `.env` (copy [`.env.example`](.env.example)):
-
-- **`NOHEAD_API_KEY`**, an [API key](https://docs.nohead.io/guides/api-keys) of its own: in the web app, under **API keys**, create one with **Published records only** on and the **Read records**, **Read assets** and **Read schema** scopes. The pages read the content with it, and the search reads the listings' index name.
-- **`NOHEAD_SEARCH_TOKEN`**, a search token for the home page's search: create one on the project's **Search tokens** page. It is public: it goes in the page, and finds only the published listings.
-- **`NOHEAD_FORM_KEY`**, a second API key, for the question form: with only the **Write records** scope, and **Published records only** off (such a key can't write). It can't read anything, and the server route picks the fields it sets, so a visitor can only send a question. Questions stay unpublished: the site's own key and the search token can't see them, while your team reads them in the web app.
+The site needs one key from your Nohead project, an [API key](https://docs.nohead.io/guides/api-keys). In the web app, under **API keys**, choose **New API key**, name it, tick **Read schema** and leave the rest as it is. Set it in `.env` (copy [`.env.example`](.env.example)):
 
 ```bash
 NOHEAD_API_KEY=nohead_pk_...
-NOHEAD_SEARCH_TOKEN=eyJ...
-NOHEAD_FORM_KEY=nohead_sk_...
 ```
+
+It can only read, and only what's published.
+
+The rest is optional. Add each one when you want what it's for:
+
+- **Search and filters:** a search token, `NOHEAD_SEARCH_TOKEN`, from the project's **Search tokens** page. It is public: it goes in the page, and finds only the published listings. Without it, the home page shows every home in the list and on the map.
+- **Questions from visitors:** a second API key, `NOHEAD_FORM_KEY`, with **Published records only** off and only the **Write and publish records** scope. Without it, a home's page leaves the question form out, and shows its agent's phone and email.
+
+The form has a key of its own so that the site's can stay read-only. The form key can't read anything, but it can change and publish any record, so keep it on the server. The server route picks the fields it sets, so a visitor can only send a question. Questions stay unpublished: the site's key and the search token can't see them, while your team reads them in the web app.
 
 `NUXT_PUBLIC_SITE_URL` is the site's address, such as `https://example.com`, for its canonical links, share images, sitemap and `robots.txt`: a build that pre-renders the pages needs it. `NUXT_PUBLIC_TURNSTILE_SITE_KEY` and `NUXT_TURNSTILE_SECRET_KEY` are a [Turnstile widget](https://developers.cloudflare.com/turnstile/get-started/)'s keys, for the question form; without them, the form keeps bots out with its hidden field only. The form has no rate limit of its own: on a busy site, add one in front of it, such as a [rate limiting rule](https://developers.cloudflare.com/waf/rate-limiting-rules/).
 
 ## Deploying to Cloudflare Workers
 
-Push the schema and seed the project first ([above](#the-content-model)). Then deploy with the button, which copies this repository into your GitHub account, creates the Worker, deploys on every push, and asks for the [keys](#keys) (Turnstile's can wait until you have them):
+Push the schema and seed the project first ([above](#the-content-model)). Then deploy with the button, which copies this repository into your GitHub account, creates the Worker, deploys on every push, and asks for the [keys](#keys). The site runs with only `NOHEAD_API_KEY`.
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/nohead-io/starter-real-estate-nuxt)
 
 The button can't ask for build variables, so its first build pre-renders nothing, and the Worker renders every page. To build the pages ahead, add these in the Worker's **Settings → Build → Build variables and secrets**, then build again:
 
-- `NOHEAD_API_KEY` and `NOHEAD_SEARCH_TOKEN`, the same as the Worker's
+- `NOHEAD_API_KEY`, the same as the Worker's
 - `NUXT_PUBLIC_SITE_URL`: the site's address, your domain once it's attached (until then, its `workers.dev` address)
-- `NUXT_PUBLIC_TURNSTILE_SITE_KEY`, if you use Turnstile: the built pages carry it
+- `NOHEAD_SEARCH_TOKEN` and `NUXT_PUBLIC_TURNSTILE_SITE_KEY`, if the Worker has them: the built pages carry them
 
 Or build the site and deploy it yourself with [Wrangler](https://developers.cloudflare.com/workers/wrangler/), which [`wrangler.jsonc`](wrangler.jsonc) configures. The build reads `.env`, and pre-renders the pages when it has `NOHEAD_API_KEY` and `NUXT_PUBLIC_SITE_URL`:
 
@@ -78,13 +83,13 @@ pnpm build
 pnpm wrangler deploy
 ```
 
-The first deploy creates the Worker. It needs the [keys](#keys) too, for the pages it renders and the question form: set them as its secrets, one at a time, as each asks for its value:
+The first deploy creates the Worker. It needs the [site's key](#keys) too, for the pages it renders: set it as a secret, which asks for its value:
 
 ```bash
 pnpm wrangler secret put NOHEAD_API_KEY
-pnpm wrangler secret put NOHEAD_SEARCH_TOKEN
-pnpm wrangler secret put NOHEAD_FORM_KEY
 ```
+
+Do the same for `NOHEAD_SEARCH_TOKEN` and `NOHEAD_FORM_KEY` if you use them.
 
 To deploy on every push instead, connect the repository with [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/): `pnpm build` as the build command, `pnpm wrangler deploy` as the deploy command, and the build variables above.
 

@@ -28,6 +28,9 @@ const facts = [
   { label: "Floor area", value: `${home.floorArea} m²`, icon: "i-lucide-ruler-dimension-line" },
 ]
 
+// Asked in the browser, not when the page is built (server/api/inquiries.get.ts).
+const { data: questions } = useFetch("/api/inquiries", { server: false, lazy: true })
+
 const agentFirstName = home.agent?.name.split(" ")[0] ?? "the agent"
 
 // The map beside the page flies to the home.
@@ -116,8 +119,13 @@ useSeoMeta({
             </div>
           </div>
           <AgentContact :phone="home.agent.phone" :email="home.agent.email" class="mt-4" />
-          <!-- The message form opens in a dialog, so the card stays short beside the description. -->
+          <!--
+            The message form opens in a dialog, so the card stays short beside
+            the description. Its button keeps its room until the site has said
+            whether it takes questions.
+          -->
           <UModal
+            v-if="questions?.open !== false"
             :title="`Message ${agentFirstName}`"
             :description="home.title"
             :ui="{ content: 'max-w-md' }"
@@ -128,6 +136,7 @@ useSeoMeta({
               size="lg"
               block
               class="mt-5"
+              :class="{ invisible: !questions }"
             />
             <template #body>
               <InquiryForm :listing="home.slug" :agent="agentFirstName" />

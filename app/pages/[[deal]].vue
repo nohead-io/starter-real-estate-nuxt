@@ -25,12 +25,22 @@ async function cleared() {
   headingElement.value?.focus()
 }
 
-const [{ data: listings, error }, { data: search }] = await Promise.all([
+const [{ data: listings, error }, { data: found }] = await Promise.all([
   useFetch("/api/listings", { query: { deal }, default: () => [] }),
   useFetch("/api/search"),
 ])
-// A read that failed is an error page, not "0 homes".
-if (error.value) throw createError({ status: error.value.status ?? 500, fatal: true })
+/** The search's token and index, or nothing without a token: the page is then the list and the map. */
+const search = computed(() => found.value?.search)
+// A read that failed is an error page, not "0 homes": on arrival, and when the
+// visitor switches between the lists, which keeps the page.
+const failure = () => createError({ status: error.value?.status ?? 500, fatal: true })
+if (error.value) throw failure()
+watch(error, (failed) => {
+  if (failed) showError(failure())
+})
+
+/** The deal of the homes on screen: the heading changes with the list, not before it. */
+const shownDeal = ref(deal.value)
 
 // Until search answers, the map shows the listings as the server read them; then search's hits (MapSync).
 const mapView = useMapView()
@@ -38,6 +48,7 @@ watch(
   [listings, ready],
   () => {
     if (ready.value) return
+    shownDeal.value = deal.value
     mapView.value.listings = listings.value.map((listing) => ({
       slug: listing.slug,
       lat: listing.lat,
@@ -82,17 +93,13 @@ const bounds = computed(() => {
   }
 })
 
-/** The deal of the homes on screen: the heading changes with the list, not before it. */
-const shownDeal = ref(deal.value)
 /** Search has put a set of results on screen: it takes over from the server's list. */
 function showing(shown: "Sale" | "Rent") {
   shownDeal.value = shown
   ready.value = true
 }
 const heading = computed(() =>
-  (ready.value ? shownDeal.value : deal.value) === "Sale"
-    ? "Homes for sale in London"
-    : "Homes to rent in London"
+  shownDeal.value === "Sale" ? "Homes for sale in London" : "Homes to rent in London"
 )
 useSeoMeta({
   title: () => `${heading.value} · Sash & Brick`,
@@ -129,10 +136,11 @@ useSeoMeta({
       <!--
         Until search answers in the browser, and without JavaScript: the
         listings as the server read them, under the filters as they'll be
-        (inert, so they take the same room).
+        (inert, so they take the same room). Without a search token, the
+        listings alone.
       -->
       <div v-if="!ready">
-        <div class="@container" inert aria-hidden="true">
+        <div v-if="search" class="@container" inert aria-hidden="true">
           <div class="flex flex-wrap items-center gap-2 @xl:flex-nowrap">
             <UInput
               :model-value="typeof route.query.q === 'string' ? route.query.q : ''"
@@ -168,7 +176,7 @@ useSeoMeta({
               {{ listings.length === 1 ? "1 home" : `${listings.length} homes` }}
             </p>
             <UButton
-              v-if="searched"
+              v-if="search && searched"
               label="Clear"
               variant="link"
               class="p-0 text-sm font-medium underline underline-offset-4 @xl:hidden"
@@ -176,6 +184,7 @@ useSeoMeta({
               aria-hidden="true"
             />
             <UButton
+              v-if="search"
               color="neutral"
               variant="ghost"
               size="sm"
