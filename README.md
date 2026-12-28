@@ -74,7 +74,7 @@ The button can't ask for build variables, so its first build pre-renders nothing
 
 - `NOHEAD_API_KEY`, the same as the Worker's
 - `NUXT_PUBLIC_SITE_URL`: the site's address, your domain once it's attached (until then, its `workers.dev` address)
-- `NOHEAD_SEARCH_TOKEN`, `NOHEAD_FORM_KEY` and `NUXT_PUBLIC_TURNSTILE_SITE_KEY`, if the Worker has them: the built pages have search and the question form only if the build does
+- `NOHEAD_SEARCH_TOKEN` and `NUXT_PUBLIC_TURNSTILE_SITE_KEY`, if the Worker has them: the built pages carry them
 
 Or build the site and deploy it yourself with [Wrangler](https://developers.cloudflare.com/workers/wrangler/), which [`wrangler.jsonc`](wrangler.jsonc) configures. The build reads `.env`, and pre-renders the pages when it has `NOHEAD_API_KEY` and `NUXT_PUBLIC_SITE_URL`:
 
