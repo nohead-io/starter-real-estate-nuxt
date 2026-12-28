@@ -118,6 +118,7 @@ useSeoMeta({
           <AgentContact :phone="home.agent.phone" :email="home.agent.email" class="mt-4" />
           <!-- The message form opens in a dialog, so the card stays short beside the description. -->
           <UModal
+            v-if="home.takesQuestions"
             :title="`Message ${agentFirstName}`"
             :description="home.title"
             :ui="{ content: 'max-w-md' }"
